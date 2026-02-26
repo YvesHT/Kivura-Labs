@@ -3,8 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="description" content="KIVURA LABS - Rwandan AI Research Company | Creators of TYAZA Mental Health AI">
+    <meta name="theme-color" content="#2563eb">
+    
     <title>KIVURA LABS · Ubwenge bw’Ikoranabuhanga mu Rwanda</title>
+    
+    <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         :root {
@@ -80,6 +86,12 @@
             font-weight: 700;
             color: white;
             box-shadow: 0 0 20px var(--primary);
+            overflow: hidden;
+        }
+        .logo-symbol img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
         .logo-text h1 {
             font-size: 1.8rem;
@@ -203,6 +215,11 @@
             font-size: 2.8rem;
             margin-bottom: 1.2rem;
         }
+        .card-icon img {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+        }
         .card-name {
             font-size: 2.2rem;
             font-weight: 700;
@@ -231,7 +248,7 @@
             border: 1px dashed var(--accent);
         }
 
-        /* Founder section - no date of birth */
+        /* Founder section */
         .founder-block {
             display: flex;
             flex-wrap: wrap;
@@ -256,6 +273,12 @@
             font-weight: 700;
             color: white;
             box-shadow: 0 0 40px #2563eb;
+            overflow: hidden;
+        }
+        .founder-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
         .founder-info {
             flex: 1;
@@ -289,7 +312,7 @@
             color: var(--text-tertiary);
         }
 
-        /* TYAZA product section with external link */
+        /* TYAZA product section */
         .tyaza-product {
             background: linear-gradient(145deg, rgba(37,99,235,0.15), rgba(124,58,237,0.1));
             backdrop-filter: blur(20px);
@@ -315,6 +338,12 @@
             color: white;
             box-shadow: 0 0 60px var(--primary);
             animation: float 6s infinite;
+            overflow: hidden;
+        }
+        .tyaza-icon-large img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
         @keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
         .tyaza-details {
@@ -348,7 +377,6 @@
             border: 1px solid rgba(6,182,212,0.3);
             color: var(--accent);
         }
-        /* external link button */
         .tyaza-link-btn {
             display: inline-block;
             margin-top: 1.8rem;
@@ -367,7 +395,7 @@
             box-shadow: 0 10px 35px #2563eb;
         }
 
-        /* ===== INTERACTIVE DEMO (fully functional Tyaza chat) ===== */
+        /* Chat Demo Section */
         .chat-demo-section {
             background: rgba(17, 24, 39, 0.8);
             backdrop-filter: blur(20px);
@@ -427,6 +455,12 @@
             justify-content: center;
             color: white;
             font-weight: 700;
+            overflow: hidden;
+        }
+        .tyaza-mini-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
         .tyaza-mini-bubble {
             background: #1e293b;
@@ -469,7 +503,7 @@
         .chat-send:active { transform: scale(0.9); }
         .chat-send:disabled { opacity: 0.4; pointer-events: none; }
 
-        /* mission cards */
+        /* Values Grid */
         .values-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -490,7 +524,28 @@
             margin-bottom: 0.8rem;
         }
 
-        /* footer */
+        /* Quote Section */
+        .quote-section {
+            background: rgba(37,99,235,0.1);
+            border: 1px solid rgba(37,99,235,0.3);
+            border-radius: 60px;
+            padding: 3rem;
+            margin: 4rem 0;
+            text-align: center;
+        }
+        .quote-text {
+            font-size: 2rem;
+            font-weight: 600;
+            color: white;
+            line-height: 1.4;
+        }
+        .quote-author {
+            margin-top: 1.5rem;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
         .kivura-footer {
             margin-top: 5rem;
             text-align: center;
@@ -500,25 +555,41 @@
             font-size: 0.9rem;
         }
 
-        /* responsive */
+        /* Responsive */
         @media (max-width: 640px) {
             .page-wrapper { padding: 1rem 1rem 2rem; }
             .kivura-header { border-radius: 30px; padding: 1rem; }
             .founder-block { padding: 2rem; }
             .tyaza-product { padding: 2rem; }
+            .quote-text { font-size: 1.5rem; }
         }
         .hidden { display: none; }
         button { cursor: pointer; }
+        
+        /* Logo fallbacks */
+        .logo-fallback {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, var(--primary), var(--secondary));
+            color: white;
+            font-weight: bold;
+        }
     </style>
 </head>
 <body>
 <div class="bg-grid"></div>
 <div class="page-wrapper">
 
-    <!-- HEADER with working nav buttons (multi-page simulation) -->
+    <!-- HEADER with working nav buttons -->
     <header class="kivura-header">
         <div class="logo-block">
-            <div class="logo-symbol">K</div>
+            <div class="logo-symbol">
+                <img src="kivura-logo.png" alt="KIVURA LABS" 
+                     onerror="this.style.display='none'; this.parentNode.innerHTML='<div class=\'logo-fallback\'>K</div>'">
+            </div>
             <div class="logo-text">
                 <h1>KIVURA LABS</h1>
                 <div class="country">Rwanda · AI Research</div>
@@ -532,7 +603,7 @@
         </div>
     </header>
 
-    <!-- dynamic page container (multi‑page simulation, all buttons work) -->
+    <!-- dynamic page container -->
     <div id="pageContent">
         <!-- ========== COMPANY PAGE (default) ========== -->
         <div id="companyPage">
@@ -548,17 +619,23 @@
                 </div>
             </section>
 
-            <!-- Company + product cards (clean professional) -->
+            <!-- Company + product cards with logos -->
             <div class="relationship-grid">
                 <div class="entity-card">
-                    <div class="card-icon">🏛️</div>
+                    <div class="card-icon">
+                        <img src="kivura-logo.png" alt="KIVURA LABS" style="width:48px; height:48px; border-radius:12px;"
+                             onerror="this.style.display='none'; this.parentNode.innerHTML='🏛️'">
+                    </div>
                     <div class="card-name">KIVURA LABS</div>
                     <div class="card-title">Parent research company</div>
                     <div class="card-desc">Ishami rikuru ry’ubushakashatsi ku bijyanye n’ubwenge bw’ikoranabuhanga. Dufite intego yo gukora AI ifite ishingiro mu Rwanda.</div>
                     <div class="badge-relation">uwashinze · creator of Tyaza</div>
                 </div>
                 <div class="entity-card">
-                    <div class="card-icon">🤖</div>
+                    <div class="card-icon">
+                        <img src="tyaza-logo.png" alt="TYAZA" style="width:48px; height:48px; border-radius:12px;"
+                             onerror="this.style.display='none'; this.parentNode.innerHTML='🤖'">
+                    </div>
                     <div class="card-name">TYAZA</div>
                     <div class="card-title">Umuvugizi w'Umutima</div>
                     <div class="card-desc">AI virtual therapy assistant ivuga Kinyarwanda, yakozwe na Kivura Labs. Ifasha mu by’umutekano mu mutwe no mu mibereho.</div>
@@ -566,9 +643,12 @@
                 </div>
             </div>
 
-            <!-- Founder (date of birth removed) -->
+            <!-- Founder with logo -->
             <div class="founder-block">
-                <div class="founder-avatar">YH</div>
+                <div class="founder-avatar">
+                    <img src="kivura-logo.png" alt="Yves Hirwa Tuyishime" 
+                         onerror="this.style.display='none'; this.parentNode.innerHTML='<div class=\'logo-fallback\'>YH</div>'">
+                </div>
                 <div class="founder-info">
                     <h3>Yves Hirwa Tuyishime</h3>
                     <div class="founder-title">CEO & Founder, Kivura Labs</div>
@@ -581,6 +661,12 @@
                 </div>
             </div>
 
+            <!-- CEO Quote -->
+            <div class="quote-section">
+                <div class="quote-text">"Healthy citizens, wealthy nation"</div>
+                <div class="quote-author">— Yves HIRWA TUYISHIME, CEO Kivura Labs</div>
+            </div>
+
             <!-- Values -->
             <div class="values-grid">
                 <div class="value-item"><h4>❤️ Mental Health</h4><p>Gufasha abantu babana n’ibibazo by’umutekano mu mutwe</p></div>
@@ -590,28 +676,36 @@
             </div>
         </div>
 
-        <!-- ========== TYAZA PAGE (child product) ========== -->
+        <!-- ========== TYAZA PAGE ========== -->
         <div id="tyazaPage" class="hidden">
             <section class="tyaza-product" style="margin-top:0;">
-                <div class="tyaza-icon-large">T</div>
+                <div class="tyaza-icon-large">
+                    <img src="tyaza-logo.png" alt="TYAZA" 
+                         onerror="this.style.display='none'; this.parentNode.innerHTML='<div class=\'logo-fallback\'>T</div>'">
+                </div>
                 <div class="tyaza-details">
                     <h4>TYAZA</h4>
                     <div class="tyaza-role">Umuvugizi w'Umutima</div>
                     <div class="tyaza-description">Tyaza ni AI virtual therapy assistant yakozwe na Kivura Labs. Ifasha mu by'umutekano mu mutwe, ivuga Kinyarwanda neza, kandi ishobora kumva no kwishyura mu ndimi zindi. Nk’ikigize cya Kivura Labs, Tyaza yubakiye mu Rwanda, ifite umutima w’u Rwanda.</div>
                     <div class="creator-tag">⚡ created by Kivura Labs</div>
-                    <!-- external link to Tyaza app -->
                     <a href="https://tyaza.vercel.app/" target="_blank" class="tyaza-link-btn">🚀 Fungura TYAZA app →</a>
                 </div>
             </section>
 
-            <!-- full functional Tyaza chat (working buttons) -->
+            <!-- Full functional Tyaza chat -->
             <div class="chat-demo-section">
                 <div class="chat-header">
-                    <span></span> <h5>TYAZA · umuvugizi w’umutima (demo)</h5>
+                    <span></span> 
+                    <h5>TYAZA · umuvugizi w’umutima (demo)</h5>
+                    <img src="tyaza-logo.png" alt="TYAZA" style="width:32px; height:32px; border-radius:8px; margin-left:auto;"
+                         onerror="this.style.display='none'">
                 </div>
                 <div id="tyazaChatMessages" class="chat-messages">
                     <div class="msg-tyaza">
-                        <div class="tyaza-mini-avatar">T</div>
+                        <div class="tyaza-mini-avatar">
+                            <img src="tyaza-logo.png" alt="TYAZA" 
+                                 onerror="this.style.display='none'; this.parentNode.innerHTML='<div class=\'logo-fallback\'>T</div>'">
+                        </div>
                         <div class="tyaza-mini-bubble">Muraho! Ndi Tyaza, umuvugizi w'umutima wa Kivura Labs. Mbaza icyo ushaka kuvugana cyangwa icyo utekereza.</div>
                     </div>
                 </div>
@@ -622,14 +716,26 @@
             </div>
         </div>
 
-        <!-- ========== UBUSHAKASHATSI PAGE (example) ========== -->
+        <!-- ========== UBUSHAKASHATSI PAGE ========== -->
         <div id="ubushakashatsiPage" class="hidden">
             <section class="hero-creator" style="background: rgba(17,24,39,0.5);">
                 <span class="parent-badge">🔬 UBUSHAKASHATSI · RESEARCH</span>
                 <h2 style="font-size:3rem;">Ubushakashatsi bw’ibanze</h2>
                 <p class="hero-desc">Kivura Labs ikora ubushakashatsi mu bya NLP, amajwi n’ubuzima bwo mu mutwe. Dushishikajwe no kubaka porototipi zifasha mu rurimi rwacu.</p>
-                <div class="domain-tags"><span class="domain-tag">Kinyarwanda datasets</span><span class="domain-tag">speech recognition</span></div>
+                <div class="domain-tags">
+                    <span class="domain-tag">Kinyarwanda datasets</span>
+                    <span class="domain-tag">speech recognition</span>
+                    <span class="domain-tag">mental health AI</span>
+                </div>
             </section>
+            
+            <!-- Research areas -->
+            <div class="values-grid">
+                <div class="value-item"><h4>📊 NLP</h4><p>Kinyarwanda language models</p></div>
+                <div class="value-item"><h4>🎤 ASR</h4><p>Speech-to-text mu Kinyarwanda</p></div>
+                <div class="value-item"><h4>🧠 CBT</h4><p>Clinical AI frameworks</p></div>
+                <div class="value-item"><h4>🔐 Privacy</h4><p>On-device inference</p></div>
+            </div>
         </div>
 
         <!-- ========== INKUNGA PAGE ========== -->
@@ -638,8 +744,22 @@
                 <span class="parent-badge">🤝 INKUNGA · PARTNERS</span>
                 <h2 style="font-size:3rem;">Dufatanye</h2>
                 <p class="hero-desc">Twifuza gufatana inkunga n’ibigo byigenga, leta n’abikorera. Turakiriye ubufasha bwo guteza imbere AI mu Rwanda.</p>
-                <button class="chat-send" style="width:auto; padding:0.8rem 2rem; border-radius:60px;">Twandikire</button>
+                <button class="chat-send" style="width:auto; padding:0.8rem 2rem; border-radius:60px;" onclick="window.location.href='mailto:info@kivuralabs.com'">Twandikire</button>
             </section>
+            
+            <!-- Partner logos placeholder -->
+            <div class="relationship-grid" style="margin-top:2rem;">
+                <div class="entity-card">
+                    <div class="card-icon">🏥</div>
+                    <div class="card-name">Health Partners</div>
+                    <div class="card-desc">Dukorana n'ibigo nderabuzima mu Rwanda.</div>
+                </div>
+                <div class="entity-card">
+                    <div class="card-icon">🎓</div>
+                    <div class="card-name">Academic</div>
+                    <div class="card-desc">Ubufatanye n'amashuri makuru.</div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -647,13 +767,14 @@
     <footer class="kivura-footer">
         <p>© 2026 KIVURA LABS · Kigali, Rwanda · Umutwe ukuru washinze TYAZA AI</p>
         <p style="margin-top: 0.5rem;">Ubushakashatsi mu by'ubwenge · Mental Health · Voice AI</p>
+        <p style="margin-top: 1rem; font-size:0.8rem;">"Healthy citizens, wealthy nation" — Yves HIRWA TUYISHIME</p>
     </footer>
 </div>
 
-<!-- JavaScript: multi-page nav + fully functional Tyaza chat (ikinyarwanda) -->
+<!-- JavaScript: multi-page nav + fully functional Tyaza chat -->
 <script>
     (function() {
-        // multi-page navigation
+        // Multi-page navigation
         const navBtns = document.querySelectorAll('.nav-btn');
         const companyPage = document.getElementById('companyPage');
         const tyazaPage = document.getElementById('tyazaPage');
@@ -679,7 +800,7 @@
             });
         });
 
-        // Tyaza chat (fully functional, Kinyarwanda-friendly)
+        // Tyaza chat functionality
         const chatMessages = document.getElementById('tyazaChatMessages');
         const chatInput = document.getElementById('tyazaChatInput');
         const chatSend = document.getElementById('tyazaChatSend');
@@ -688,7 +809,12 @@
             if (sender === 'user') {
                 chatMessages.innerHTML += `<div class="msg-user">${escapeHtml(text)}</div>`;
             } else {
-                chatMessages.innerHTML += `<div class="msg-tyaza"><div class="tyaza-mini-avatar">T</div><div class="tyaza-mini-bubble">${escapeHtml(text)}</div></div>`;
+                chatMessages.innerHTML += `<div class="msg-tyaza">
+                    <div class="tyaza-mini-avatar">
+                        <img src="tyaza-logo.png" alt="TYAZA" onerror="this.style.display='none'; this.parentNode.innerHTML='<div class=\\'logo-fallback\\'>T</div>'">
+                    </div>
+                    <div class="tyaza-mini-bubble">${escapeHtml(text)}</div>
+                </div>`;
             }
             chatMessages.scrollTop = chatMessages.scrollHeight;
         }
@@ -702,16 +828,16 @@
             if (!txt) return;
             addMessage(txt, 'user');
             chatInput.value = '';
-            chatSend.disabled = true; // will be re-enabled after response
+            chatSend.disabled = true;
 
-            // Simulate Tyaza response (ikinyarwanda, mentions Kivura Labs)
+            // Simulate Tyaza response (includes Kivura Labs knowledge)
             setTimeout(() => {
                 const responses = [
-                    "Ndakumva. Urakoze kunsangiza ibi. Ndi umuvugizi w'umutima wa Kivura Labs.",
-                    "Ibyo ni ingenzi. Wumva ute ubu?",
-                    "Ndakumva. Hari ikindi wongeraho?",
-                    "Umutima urahari. Ndi kumwe nawe.",
-                    "Urakoze kundekera. Kivura Labs yandumye ngo mfashanye."
+                    "Ndakumva. Urakoze kunsangiza ibi. Ndi umuvugizi w'umutima wa Kivura Labs, yakozwe na Yves Hirwa Tuyishime.",
+                    "Ibyo ni ingenzi. Wumva ute ubu? Kivura Labs yandumye ngo mfashanye.",
+                    "Ndakumva. Hari ikindi wongeraho? Twese twakira impuhwe.",
+                    "Umutima urahari. Ndi kumwe nawe. Nk’uko CEO wacu avuga, 'Healthy citizens, wealthy nation'.",
+                    "Urakoze kundekera. Kivura Labs ikora ubushakashatsi mu Kinyarwanda kugira ngo dufashane."
                 ];
                 const randomIdx = Math.floor(Math.random() * responses.length);
                 addMessage(responses[randomIdx], 'tyaza');
@@ -719,14 +845,16 @@
             }, 700);
         }
 
-        chatSend.addEventListener('click', sendTyazaMessage);
-        chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendTyazaMessage(); });
-        chatInput.addEventListener('input', () => { chatSend.disabled = !chatInput.value.trim(); });
+        if (chatSend) {
+            chatSend.addEventListener('click', sendTyazaMessage);
+        }
+        if (chatInput) {
+            chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendTyazaMessage(); });
+            chatInput.addEventListener('input', () => { chatSend.disabled = !chatInput.value.trim(); });
+        }
 
-        // ensure send button starts disabled
-        chatSend.disabled = true;
-
-        // also handle the tyaza page chat from other pages? but it's only visible in Tyaza page
+        // Ensure send button starts disabled
+        if (chatSend) chatSend.disabled = true;
     })();
 </script>
 </body>
