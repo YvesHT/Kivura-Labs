@@ -1,770 +1,648 @@
 <!DOCTYPE html>
 <html lang="rw">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-  <meta name="description" content="KIVURA LABS - Rwandan AI Research Company | Creators of TYAZA Mental Health AI">
-  <meta name="theme-color" content="#2563eb">
-  <title>KIVURA LABS · Ubwenge bw’Ikoranabuhanga mu Rwanda</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    :root {
-      --primary: #2563eb;
-      --primary-deep: #1d4ed8;
-      --secondary: #7c3aed;
-      --accent: #06b6d4;
-      --bg-deepest: #0b1120;
-      --bg-surface: #1e293b;
-      --bg-card: #111827;
-      --text-primary: #f1f5f9;
-      --text-secondary: #cbd5e1;
-      --text-tertiary: #94a3b8;
-      --border-glow: rgba(37, 99, 235, 0.4);
-      --kivura-gold: #f59e0b;
-    }
-    body {
-      font-family: 'Inter', sans-serif;
-      background: #0b1120;
-      color: var(--text-primary);
-      line-height: 1.6;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-    .page-wrapper {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 1.5rem 2rem 3rem;
-      position: relative;
-      z-index: 2;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="KIVURA LABS — AI research lab mu Rwanda. Twubaka TYAZA, umufasha w'ubuzima bwo mu mutima mu Kinyarwanda.">
+<meta name="theme-color" content="#070b18">
+<meta property="og:title" content="KIVURA LABS · AI Research mu Rwanda">
+<meta property="og:description" content="Twubaka TYAZA — umufasha w'ubuzima bwo mu mutima mu Kinyarwanda.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://kivuralabs.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+<title>KIVURA LABS · AI Research mu Rwanda</title>
+<style>
+/* ============ TOKENS ============ */
+:root{
+  /* parent brand — Kivura */
+  --k-blue:#3b82f6; --k-blue-deep:#1d4ed8; --k-cyan:#22d3ee;
+  /* product brand — TYAZA */
+  --t-purple:#8d38ff; --t-pink:#e44cff; --t-lav:#c6a5ff;
+  /* surfaces */
+  --bg:#070b18; --bg-2:#0c1226; --card:rgba(15,22,44,.62);
+  --line:rgba(120,160,255,.16); --line-strong:rgba(120,160,255,.34);
+  /* text */
+  --tx:#f4f7ff; --tx-2:#c3cfe6; --tx-3:#8b9ab8;
+  /* semantic */
+  --ok:#45d99a; --warn:#ffb85c; --bad:#ff5c7a;
+  --r-sm:12px; --r-md:18px; --r-lg:28px; --r-xl:40px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --maxw:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--bg); color:var(--tx); line-height:1.6;
+  min-height:100dvh; overflow-x:hidden; font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--k-cyan);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--k-blue);color:#fff;padding:10px 16px;border-radius:10px;z-index:999}
+.skip:focus{left:8px}
 
-    /* ===== 3D & GLASS BACKGROUND ===== */
-    .bg-canvas {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .bg-canvas .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(120px);
-      opacity: 0.25;
-      will-change: transform;
-      animation: orbFloat 28s infinite alternate ease-in-out;
-    }
-    .orb-1 { width: 600px; height: 600px; background: #2563eb; top: -15%; left: -10%; }
-    .orb-2 { width: 500px; height: 500px; background: #7c3aed; bottom: -20%; right: -10%; animation-delay: -8s; }
-    .orb-3 { width: 400px; height: 400px; background: #06b6d4; top: 50%; left: 50%; transform: translate(-50%, -50%); animation-delay: -16s; opacity: 0.12; }
-    @keyframes orbFloat {
-      0% { transform: translate(0,0) scale(1); }
-      33% { transform: translate(60px, -40px) scale(1.1); }
-      66% { transform: translate(-30px, 50px) scale(0.9); }
-      100% { transform: translate(40px, -20px) scale(1.05); }
-    }
+/* ============ BACKGROUND ============ */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.22;will-change:transform;animation:drift 30s infinite alternate var(--ease)}
+.orb-1{width:520px;height:520px;background:#2563eb;top:-12%;left:-8%}
+.orb-2{width:460px;height:460px;background:#7c3aed;bottom:-18%;right:-10%;animation-delay:-9s}
+.orb-3{width:380px;height:380px;background:#22d3ee;top:45%;left:55%;animation-delay:-18s;opacity:.1}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(50px,-35px) scale(1.08)}100%{transform:translate(-25px,40px) scale(.94)}}
+.bg::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle at 18% 12%,rgba(59,130,246,.08),transparent 45%),
+  radial-gradient(circle at 82% 20%,rgba(139,56,255,.08),transparent 45%),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 48px),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 1px,transparent 1px 48px);}
 
-    /* grid noise overlay */
-    .bg-grid-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background-image: 
-        radial-gradient(circle at 20% 50%, rgba(37,99,235,0.05) 0%, transparent 50%),
-        radial-gradient(circle at 80% 20%, rgba(124,58,237,0.05) 0%, transparent 50%),
-        repeating-linear-gradient(0deg, rgba(255,255,255,0.01) 0px, rgba(255,255,255,0.01) 1px, transparent 1px, transparent 40px),
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.01) 0px, rgba(255,255,255,0.01) 1px, transparent 1px, transparent 40px);
-    }
+/* ============ LAYOUT ============ */
+.wrap{position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;padding:clamp(14px,2.5vw,28px) clamp(14px,3vw,32px) 80px}
 
-    /* ===== HEADER ===== */
-    .kivura-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      background: rgba(11, 17, 32, 0.6);
-      backdrop-filter: blur(24px) saturate(1.4);
-      -webkit-backdrop-filter: blur(24px) saturate(1.4);
-      border: 1px solid rgba(37, 99, 235, 0.2);
-      border-radius: 80px;
-      padding: 0.6rem 1.5rem 0.6rem 1.8rem;
-      margin-bottom: 3rem;
-      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.05);
-      position: relative;
-      z-index: 10;
-    }
-    .logo-block {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-    .logo-symbol {
-      width: 52px;
-      height: 52px;
-      background: linear-gradient(145deg, var(--primary), var(--secondary));
-      border-radius: 20px 8px 28px 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      font-weight: 800;
-      color: white;
-      box-shadow: 0 0 30px rgba(37,99,235,0.3);
-      overflow: hidden;
-      transition: transform 0.3s ease;
-    }
-    .logo-symbol:hover { transform: scale(1.02) rotate(-1deg); }
-    .logo-symbol img { width: 100%; height: 100%; object-fit: cover; }
-    .logo-fallback { display: flex; align-items: center; justify-content: center; width:100%; height:100%; background: linear-gradient(145deg, var(--primary), var(--secondary)); color: white; font-weight: 800; }
-    .logo-text h1 {
-      font-size: 1.9rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, #fff 30%, var(--primary), var(--secondary));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-    }
-    .logo-text .country {
-      font-size: 0.7rem;
-      color: var(--text-tertiary);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      font-weight: 500;
-    }
+/* ============ HEADER ============ */
+.hdr{position:sticky;top:12px;z-index:50;display:flex;align-items:center;gap:16px;
+  padding:10px 12px 10px 18px;border:1px solid var(--line);border-radius:var(--r-xl);
+  background:rgba(10,16,34,.72);backdrop-filter:blur(18px) saturate(1.3);
+  -webkit-backdrop-filter:blur(18px) saturate(1.3);
+  box-shadow:0 16px 40px -18px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.04)}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.brand-mark{width:42px;height:42px;border-radius:14px 6px 18px 6px;display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--k-blue),#7c3aed);color:#fff;font-weight:900;font-size:1.4rem;
+  box-shadow:0 0 24px rgba(59,130,246,.35)}
+.brand-txt h1{font-size:1.15rem;font-weight:800;letter-spacing:.4px;line-height:1}
+.brand-txt span{font-size:.62rem;letter-spacing:2.2px;text-transform:uppercase;color:var(--tx-3);font-weight:600}
+.nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav button{padding:9px 16px;border-radius:40px;font-size:.86rem;font-weight:500;color:var(--tx-3);
+  transition:color .2s,background .2s;position:relative;min-height:40px}
+.nav button:hover{color:var(--tx);background:rgba(255,255,255,.05)}
+.nav button[aria-current="page"]{color:#fff;background:rgba(59,130,246,.16);box-shadow:inset 0 0 0 1px rgba(59,130,246,.3)}
+.nav button[data-page="tyaza"][aria-current="page"]{background:linear-gradient(100deg,rgba(141,56,255,.28),rgba(228,76,255,.22));
+  box-shadow:inset 0 0 0 1px rgba(196,165,255,.4)}
 
-    .nav-links {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-    .nav-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-tertiary);
-      padding: 0.65rem 1.6rem;
-      border-radius: 60px;
-      font-weight: 500;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: all 0.25s;
-      position: relative;
-      letter-spacing: 0.2px;
-    }
-    .nav-btn::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 60px;
-      padding: 1px;
-      background: linear-gradient(135deg, transparent, rgba(37,99,235,0.2), transparent);
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-    .nav-btn:hover, .nav-btn.active {
-      color: white;
-      background: rgba(37, 99, 235, 0.15);
-      box-shadow: 0 0 20px rgba(37,99,235,0.1);
-    }
-    .nav-btn.active { background: rgba(37, 99, 235, 0.2); color: white; border: 1px solid rgba(37,99,235,0.3); }
-    .nav-btn:hover::after { opacity: 1; }
+/* ============ HERO (TYAZA-first) ============ */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);
+  align-items:center;padding:clamp(32px,5vw,64px) 0 clamp(24px,4vw,44px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;
+  letter-spacing:1.2px;text-transform:uppercase;color:var(--t-lav);
+  background:rgba(141,56,255,.1);border:1px solid rgba(196,165,255,.28);
+  padding:6px 14px;border-radius:40px;margin-bottom:18px}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--t-pink);
+  box-shadow:0 0 12px var(--t-pink);animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.4}}
+.hero h2{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:900;line-height:1.02;letter-spacing:-.03em;margin-bottom:16px}
+.grad-t{background:linear-gradient(120deg,#fff 15%,var(--t-pink) 55%,var(--t-purple) 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.grad-k{background:linear-gradient(120deg,#fff 15%,var(--k-blue) 55%,var(--k-cyan) 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(1rem,1.6vw,1.2rem);color:var(--tx-2);max-width:540px;margin-bottom:26px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:40px;
+  font-weight:700;font-size:.95rem;transition:transform .2s var(--ease),box-shadow .25s,background .25s;min-height:48px}
+.btn-primary{background:linear-gradient(120deg,var(--t-purple),var(--t-pink));color:#fff;
+  box-shadow:0 14px 34px -10px rgba(141,56,255,.65)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 44px -12px rgba(228,76,255,.75)}
+.btn-ghost{border:1px solid var(--line-strong);color:var(--tx-2);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{background:rgba(255,255,255,.08);color:#fff;transform:translateY(-2px)}
+.btn-k{background:linear-gradient(120deg,var(--k-blue),var(--k-cyan));color:#06101f;
+  box-shadow:0 14px 34px -10px rgba(59,130,246,.6);font-weight:800}
 
-    /* ===== CARDS & GLASS ===== */
-    .glass-panel {
-      background: rgba(17, 24, 39, 0.5);
-      backdrop-filter: blur(20px) saturate(1.2);
-      -webkit-backdrop-filter: blur(20px) saturate(1.2);
-      border: 1px solid rgba(37, 99, 235, 0.15);
-      border-radius: 60px;
-      box-shadow: 0 30px 50px -20px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.03);
-      transition: border-color 0.3s, box-shadow 0.4s;
-    }
-    .glass-panel:hover {
-      border-color: rgba(37, 99, 235, 0.3);
-      box-shadow: 0 40px 60px -20px rgba(37,99,235,0.2);
-    }
-    .hero-creator {
-      padding: 4rem 3rem;
-      margin: 2rem 0 4rem;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-creator::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      right: -20%;
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(37,99,235,0.08) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .parent-badge {
-      display: inline-block;
-      background: rgba(6, 182, 212, 0.08);
-      border: 1px solid rgba(6, 182, 212, 0.25);
-      color: var(--accent);
-      padding: 0.3rem 1.4rem;
-      border-radius: 60px;
-      font-weight: 600;
-      font-size: 0.75rem;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      margin-bottom: 1.8rem;
-      backdrop-filter: blur(4px);
-    }
-    .hero-creator h2 {
-      font-size: clamp(3rem, 10vw, 5.2rem);
-      font-weight: 800;
-      background: linear-gradient(135deg, #fff 20%, var(--primary), var(--secondary));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      line-height: 1.05;
-      margin-bottom: 1rem;
-      letter-spacing: -0.02em;
-    }
-    .hero-sub {
-      font-size: 1.6rem;
-      color: var(--text-secondary);
-      font-weight: 400;
-      margin-bottom: 1.2rem;
-    }
-    .hero-desc {
-      max-width: 750px;
-      color: var(--text-tertiary);
-      font-size: 1.1rem;
-      line-height: 1.7;
-    }
-    .domain-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.8rem;
-      margin: 2.2rem 0 0.5rem;
-    }
-    .domain-tag {
-      background: rgba(37, 99, 235, 0.08);
-      border: 1px solid rgba(37, 99, 235, 0.15);
-      border-radius: 60px;
-      padding: 0.4rem 1.4rem;
-      font-weight: 500;
-      color: var(--accent);
-      font-size: 0.85rem;
-      backdrop-filter: blur(4px);
-    }
+/* hero visual — device mock */
+.hero-visual{position:relative;display:grid;place-items:center;min-height:420px}
+.device{width:min(100%,320px);border-radius:38px;padding:14px;position:relative;
+  background:linear-gradient(160deg,rgba(141,56,255,.18),rgba(228,76,255,.06));
+  border:1px solid rgba(196,165,255,.3);
+  box-shadow:0 40px 80px -30px rgba(141,56,255,.5),inset 0 1px 0 rgba(255,255,255,.1);
+  animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(1deg)}}
+.device-screen{border-radius:26px;background:#0a0718;padding:16px;min-height:340px;display:flex;flex-direction:column;gap:10px}
+.dev-head{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid rgba(196,165,255,.15)}
+.dev-avatar{width:34px;height:34px;border-radius:12px 12px 12px 4px;display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--t-pink),var(--t-purple));font-weight:900;font-size:.9rem}
+.dev-head b{font-size:.82rem;display:block}
+.dev-head small{font-size:.62rem;color:var(--ok)}
+.bubble{padding:10px 14px;border-radius:16px 16px 16px 4px;background:rgba(141,56,255,.14);
+  border:1px solid rgba(196,165,255,.18);font-size:.78rem;line-height:1.5;color:#ece2ff;max-width:88%}
+.bubble.user{margin-left:auto;border-radius:16px 16px 4px 16px;
+  background:linear-gradient(120deg,#782ce9,#5520c9);border:0;color:#fff}
+.dev-dots{display:flex;gap:4px;padding:8px 14px;width:fit-content;background:rgba(141,56,255,.14);border-radius:16px}
+.dev-dots i{width:6px;height:6px;border-radius:50%;background:#bd8dff;animation:pulse 1s infinite alternate}
+.dev-dots i:nth-child(2){animation-delay:.2s}.dev-dots i:nth-child(3){animation-delay:.4s}
+@keyframes pulse{to{opacity:.3;transform:translateY(-3px)}}
 
-    /* grid cards */
-    .relationship-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2rem;
-      margin: 4rem 0;
-    }
-    .entity-card {
-      background: rgba(17, 24, 39, 0.5);
-      backdrop-filter: blur(16px) saturate(1.2);
-      -webkit-backdrop-filter: blur(16px) saturate(1.2);
-      border: 1px solid rgba(37, 99, 235, 0.12);
-      border-radius: 48px;
-      padding: 2.4rem 2rem;
-      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
-      box-shadow: 0 10px 30px -15px rgba(0,0,0,0.5);
-    }
-    .entity-card:hover {
-      border-color: var(--primary);
-      transform: translateY(-8px) scale(1.01);
-      box-shadow: 0 30px 50px -20px var(--primary-deep);
-      background: rgba(17, 24, 39, 0.7);
-    }
-    .card-icon { font-size: 2.8rem; margin-bottom: 1rem; }
-    .card-icon img { width: 52px; height: 52px; border-radius: 16px; object-fit: cover; }
-    .card-name { font-size: 2.2rem; font-weight: 700; color: white; margin-bottom: 0.2rem; letter-spacing: -0.02em; }
-    .card-title { color: var(--primary); font-weight: 600; margin-bottom: 0.8rem; font-size: 1rem; }
-    .card-desc { color: var(--text-tertiary); font-size: 0.95rem; line-height: 1.6; }
-    .badge-relation {
-      display: inline-block;
-      margin-top: 1.5rem;
-      background: rgba(6, 182, 212, 0.08);
-      border-radius: 60px;
-      padding: 0.25rem 1.2rem;
-      color: var(--accent);
-      font-size: 0.75rem;
-      border: 1px dashed rgba(6,182,212,0.3);
-      letter-spacing: 0.3px;
-    }
+/* ============ SECTIONS ============ */
+.section{padding:clamp(40px,6vw,72px) 0;scroll-margin-top:96px}
+.section-head{margin-bottom:clamp(24px,3.5vw,40px);max-width:680px}
+.section-head h3{font-size:clamp(1.7rem,3.6vw,2.6rem);font-weight:800;letter-spacing:-.02em;line-height:1.12;margin-bottom:10px}
+.section-head p{color:var(--tx-3);font-size:1.02rem}
 
-    /* founder */
-    .founder-block {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 3rem;
-      align-items: center;
-      padding: 3rem;
-      margin: 4rem 0;
-      background: rgba(17, 24, 39, 0.4);
-      backdrop-filter: blur(20px);
-      border: 1px solid rgba(37, 99, 235, 0.15);
-      border-radius: 60px;
-    }
-    .founder-avatar {
-      width: 180px;
-      height: 180px;
-      border-radius: 40% 20% 50% 20%;
-      background: linear-gradient(145deg, #2563eb, #7c3aed);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 4rem;
-      font-weight: 700;
-      color: white;
-      box-shadow: 0 0 50px rgba(37,99,235,0.25);
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-    .founder-avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .founder-info h3 { font-size: 2.6rem; font-weight: 700; color: white; margin-bottom: 0.2rem; letter-spacing: -0.02em; }
-    .founder-title { color: var(--accent); font-size: 1.2rem; font-weight: 600; margin-bottom: 0.8rem; }
-    .founder-bio { color: var(--text-secondary); margin-bottom: 1.5rem; max-width: 600px; }
-    .meta-chip {
-      display: inline-block;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(37,99,235,0.15);
-      border-radius: 60px;
-      padding: 0.3rem 1.2rem;
-      margin-right: 0.6rem;
-      margin-bottom: 0.5rem;
-      font-size: 0.8rem;
-      color: var(--text-tertiary);
-    }
+/* cards */
+.grid{display:grid;gap:16px}
+.g-2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g-3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{padding:clamp(20px,2.4vw,30px);border-radius:var(--r-lg);border:1px solid var(--line);
+  background:var(--card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  transition:transform .3s var(--ease),border-color .3s,box-shadow .3s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-5px);border-color:var(--line-strong);
+  box-shadow:0 28px 50px -24px rgba(59,130,246,.4)}
+.card.t-card:hover{border-color:rgba(196,165,255,.5);box-shadow:0 28px 50px -24px rgba(141,56,255,.55)}
+.card .ico{font-size:1.9rem;margin-bottom:14px;display:block}
+.card h4{font-size:1.15rem;font-weight:700;margin-bottom:8px}
+.card p{color:var(--tx-3);font-size:.92rem;line-height:1.6}
+.badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:.68rem;font-weight:700;
+  letter-spacing:.4px;margin-top:12px}
+.badge.ok{background:rgba(69,217,154,.14);color:var(--ok);border:1px solid rgba(69,217,154,.3)}
+.badge.wip{background:rgba(255,184,92,.14);color:var(--warn);border:1px solid rgba(255,184,92,.3)}
+.badge.k{background:rgba(59,130,246,.14);color:var(--k-cyan);border:1px solid rgba(34,211,238,.3)}
+.badge.t{background:rgba(141,56,255,.16);color:var(--t-lav);border:1px solid rgba(196,165,255,.35)}
 
-    /* TYAZA product */
-    .tyaza-product {
-      background: linear-gradient(145deg, rgba(37,99,235,0.08), rgba(124,58,237,0.05));
-      backdrop-filter: blur(24px);
-      border: 1px solid rgba(37,99,235,0.25);
-      border-radius: 60px;
-      padding: 3rem;
-      margin: 4rem 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 3rem;
-      align-items: center;
-    }
-    .tyaza-icon-large {
-      width: 160px;
-      height: 160px;
-      background: linear-gradient(145deg, #2563eb, #7c3aed);
-      border-radius: 30% 50% 30% 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 5rem;
-      font-weight: 800;
-      color: white;
-      box-shadow: 0 0 60px rgba(37,99,235,0.3);
-      animation: float 8s infinite ease-in-out;
-      overflow: hidden;
-    }
-    .tyaza-icon-large img { width: 100%; height: 100%; object-fit: cover; }
-    @keyframes float { 0%,100%{transform:translateY(0) rotate(0deg);} 50%{transform:translateY(-12px) rotate(1deg);} }
-    .tyaza-details { flex: 1; }
-    .tyaza-details h4 { font-size: 3.4rem; font-weight: 800; background: linear-gradient(135deg, #fff, var(--primary)); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 0.3rem; letter-spacing: -0.02em; }
-    .tyaza-role { font-size: 1.3rem; color: var(--accent); margin-bottom: 1rem; font-weight: 500; }
-    .tyaza-description { color: var(--text-secondary); font-size: 1.05rem; max-width: 600px; }
-    .creator-tag {
-      margin-top: 1.5rem;
-      background: rgba(6,182,212,0.08);
-      padding: 0.4rem 1.4rem;
-      border-radius: 60px;
-      display: inline-block;
-      border: 1px solid rgba(6,182,212,0.2);
-      color: var(--accent);
-      font-size: 0.8rem;
-    }
-    .tyaza-link-btn {
-      display: inline-block;
-      margin-top: 1.8rem;
-      background: linear-gradient(135deg, #2563eb, #7c3aed);
-      border: none;
-      border-radius: 60px;
-      padding: 0.9rem 2.6rem;
-      color: white;
-      font-weight: 600;
-      text-decoration: none;
-      box-shadow: 0 15px 30px rgba(37,99,235,0.35);
-      transition: all 0.3s;
-      letter-spacing: 0.3px;
-      font-size: 1rem;
-    }
-    .tyaza-link-btn:hover { transform: scale(1.03) translateY(-2px); box-shadow: 0 20px 40px rgba(37,99,235,0.5); }
+/* notice / disclaimer */
+.notice{display:flex;gap:14px;padding:18px 22px;border-radius:var(--r-md);
+  background:rgba(255,184,92,.07);border:1px solid rgba(255,184,92,.28);margin-top:20px}
+.notice .ico{font-size:1.3rem;flex-shrink:0}
+.notice b{display:block;color:var(--warn);font-size:.86rem;margin-bottom:4px}
+.notice p{color:var(--tx-2);font-size:.86rem;line-height:1.6}
 
-    /* Chat */
-    .chat-demo-section {
-      background: rgba(17, 24, 39, 0.6);
-      backdrop-filter: blur(24px);
-      border: 1px solid rgba(37,99,235,0.2);
-      border-radius: 60px;
-      padding: 2rem;
-      margin: 3rem 0;
-    }
-    .chat-header { display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem; padding-bottom: 0.8rem; border-bottom: 1px solid rgba(37,99,235,0.2); }
-    .chat-header span { background: var(--primary); width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 20px var(--primary); }
-    .chat-header h5 { font-size: 1.2rem; font-weight: 600; color: white; }
-    .chat-messages {
-      background: rgba(0,0,0,0.25);
-      border-radius: 40px;
-      padding: 1.5rem;
-      height: 280px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      margin-bottom: 1.2rem;
-      scroll-behavior: smooth;
-    }
-    .chat-messages::-webkit-scrollbar { width: 6px; }
-    .chat-messages::-webkit-scrollbar-track { background: transparent; }
-    .chat-messages::-webkit-scrollbar-thumb { background: rgba(37,99,235,0.4); border-radius: 10px; }
-    .msg-user { align-self: flex-end; background: linear-gradient(135deg, #1e3a5f, #1d4ed8); border-radius: 24px 24px 8px 24px; padding: 12px 20px; max-width: 75%; color: white; font-weight: 400; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
-    .msg-tyaza { display: flex; gap: 12px; align-items: flex-start; }
-    .tyaza-mini-avatar { width: 44px; height: 44px; background: linear-gradient(145deg, #2563eb, #7c3aed); border-radius: 18px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; flex-shrink: 0; overflow: hidden; }
-    .tyaza-mini-avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .tyaza-mini-bubble { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(4px); border: 1px solid rgba(37,99,235,0.2); border-radius: 20px 20px 20px 8px; padding: 12px 20px; color: #cbd5e1; max-width: 70%; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
-    .chat-controls {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      background: rgba(15, 23, 42, 0.7);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(37,99,235,0.2);
-      border-radius: 60px;
-      padding: 4px 4px 4px 20px;
-    }
-    .chat-controls input { flex: 1; background: transparent; border: none; padding: 12px 0; color: white; font-size: 1rem; outline: none; }
-    .chat-controls input::placeholder { color: #475569; }
-    .chat-send {
-      width: 52px; height: 52px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #2563eb, #7c3aed);
-      border: none;
-      color: white;
-      font-size: 1.4rem;
-      cursor: pointer;
-      transition: 0.2s;
-      box-shadow: 0 8px 20px rgba(37,99,235,0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .chat-send:active { transform: scale(0.9); }
-    .chat-send:disabled { opacity: 0.4; pointer-events: none; }
+/* crisis strip */
+.crisis{display:flex;align-items:center;gap:14px;padding:16px 22px;border-radius:var(--r-md);
+  background:linear-gradient(100deg,rgba(255,92,122,.12),rgba(255,92,122,.04));
+  border:1px solid rgba(255,92,122,.35);margin-top:20px}
+.crisis b{color:var(--bad);font-size:.9rem}
+.crisis a{font-weight:800;color:#fff;font-size:1.05rem;text-decoration:underline;text-underline-offset:3px}
 
-    .values-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1.8rem;
-      margin: 4rem 0;
-    }
-    .value-item {
-      background: rgba(17,24,39,0.4);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(37,99,235,0.1);
-      border-radius: 40px;
-      padding: 2rem 1.5rem;
-      text-align: center;
-      transition: 0.3s;
-    }
-    .value-item:hover { border-color: var(--primary); background: rgba(17,24,39,0.6); }
-    .value-item h4 { font-size: 2rem; color: var(--primary); margin-bottom: 0.6rem; }
+/* company split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.entity{position:relative;padding:clamp(22px,3vw,34px);border-radius:var(--r-lg);border:1px solid var(--line);
+  background:var(--card);transition:transform .3s var(--ease),border-color .3s}
+.entity:hover{transform:translateY(-4px)}
+.entity.k{border-color:rgba(59,130,246,.3);background:linear-gradient(160deg,rgba(59,130,246,.09),rgba(15,22,44,.6))}
+.entity.t{border-color:rgba(196,165,255,.35);background:linear-gradient(160deg,rgba(141,56,255,.12),rgba(15,22,44,.6))}
+.entity .rel{position:absolute;top:18px;right:18px;font-size:.62rem;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;padding:4px 10px;border-radius:20px}
+.entity.k .rel{background:rgba(59,130,246,.18);color:var(--k-cyan)}
+.entity.t .rel{background:rgba(141,56,255,.2);color:var(--t-lav)}
+.entity h4{font-size:1.5rem;font-weight:800;margin:6px 0 4px}
+.entity .sub{color:var(--tx-3);font-size:.8rem;font-weight:600;letter-spacing:.4px;margin-bottom:12px}
+.entity p{color:var(--tx-2);font-size:.92rem;line-height:1.6}
 
-    .quote-section {
-      background: rgba(37,99,235,0.05);
-      border: 1px solid rgba(37,99,235,0.15);
-      border-radius: 60px;
-      padding: 3.5rem;
-      margin: 4rem 0;
-      text-align: center;
-      backdrop-filter: blur(8px);
-    }
-    .quote-text { font-size: 2.2rem; font-weight: 600; color: white; line-height: 1.3; letter-spacing: -0.01em; }
-    .quote-author { margin-top: 1.5rem; color: var(--accent); font-size: 1.2rem; font-weight: 500; }
+/* founder */
+.founder{display:flex;gap:clamp(20px,3vw,40px);align-items:center;flex-wrap:wrap;
+  padding:clamp(24px,3vw,38px);border-radius:var(--r-lg);border:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(59,130,246,.07),rgba(15,22,44,.55))}
+.avatar{width:120px;height:120px;border-radius:34px 14px 40px 14px;flex-shrink:0;display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--k-blue),var(--t-purple));font-size:2.4rem;font-weight:900;
+  box-shadow:0 0 40px rgba(59,130,246,.3)}
+.founder h4{font-size:1.5rem;font-weight:800;margin-bottom:2px}
+.founder .role{color:var(--k-cyan);font-weight:600;font-size:.92rem;margin-bottom:10px}
+.founder p{color:var(--tx-2);font-size:.93rem;max-width:560px;line-height:1.6}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{font-size:.74rem;padding:5px 12px;border-radius:20px;background:rgba(255,255,255,.04);
+  border:1px solid var(--line);color:var(--tx-3)}
 
-    .kivura-footer {
-      margin-top: 5rem;
-      text-align: center;
-      border-top: 1px solid rgba(37,99,235,0.1);
-      padding-top: 2.5rem;
-      color: var(--text-tertiary);
-      font-size: 0.9rem;
-    }
+/* quote */
+.quote{text-align:center;padding:clamp(32px,5vw,60px) 20px;border-radius:var(--r-xl);
+  background:linear-gradient(140deg,rgba(59,130,246,.08),rgba(139,56,255,.06));
+  border:1px solid var(--line);margin-top:8px}
+.quote p{font-size:clamp(1.3rem,3vw,2rem);font-weight:700;letter-spacing:-.01em;line-height:1.3;margin-bottom:14px}
+.quote cite{color:var(--k-cyan);font-style:normal;font-weight:600;font-size:.95rem}
 
-    .hidden { display: none; }
-    button { cursor: pointer; }
-    @media (max-width: 640px) {
-      .page-wrapper { padding: 1rem 1rem 2rem; }
-      .kivura-header { border-radius: 40px; padding: 0.8rem 1.2rem; flex-direction: column; align-items: stretch; }
-      .nav-links { justify-content: center; }
-      .nav-btn { padding: 0.4rem 1rem; font-size: 0.8rem; }
-      .hero-creator { padding: 2.5rem 1.5rem; }
-      .founder-block { padding: 2rem; flex-direction: column; text-align: center; }
-      .founder-avatar { width: 140px; height: 140px; }
-      .tyaza-product { padding: 2rem; flex-direction: column; text-align: center; }
-      .tyaza-icon-large { width: 130px; height: 130px; }
-      .quote-text { font-size: 1.6rem; }
-      .chat-demo-section { padding: 1rem; }
-    }
-  </style>
+/* demo chat */
+.demo{border-radius:var(--r-lg);border:1px solid rgba(196,165,255,.3);overflow:hidden;
+  background:linear-gradient(160deg,rgba(141,56,255,.1),rgba(10,7,24,.75));
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.demo-head{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid rgba(196,165,255,.16)}
+.demo-head .dot{width:9px;height:9px;border-radius:50%;background:var(--t-pink);box-shadow:0 0 12px var(--t-pink)}
+.demo-head b{font-size:.86rem}
+.demo-head .sim{margin-left:auto;font-size:.62rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
+  padding:3px 10px;border-radius:20px;background:rgba(255,184,92,.14);color:var(--warn);border:1px solid rgba(255,184,92,.3)}
+.demo-log{height:260px;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.demo-log::-webkit-scrollbar{width:6px}
+.demo-log::-webkit-scrollbar-thumb{background:rgba(196,165,255,.4);border-radius:10px}
+.demo-foot{display:flex;gap:8px;padding:12px 14px;border-top:1px solid rgba(196,165,255,.16);align-items:center}
+.demo-foot input{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:30px;
+  padding:11px 16px;color:var(--tx);font-size:.88rem;outline:0;min-height:44px}
+.demo-foot input:focus{border-color:rgba(196,165,255,.5)}
+.demo-foot button{width:44px;height:44px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;
+  background:linear-gradient(120deg,var(--t-purple),var(--t-pink));color:#fff;font-size:1.1rem;
+  transition:transform .2s,opacity .2s}
+.demo-foot button:disabled{opacity:.35;pointer-events:none}
+.demo-foot button:active{transform:scale(.9)}
+
+/* footer */
+.foot{margin-top:60px;padding-top:28px;border-top:1px solid var(--line);text-align:center;color:var(--tx-3);font-size:.82rem}
+.foot b{color:var(--tx-2)}
+.foot .tag{margin-top:8px;font-size:.74rem;opacity:.7}
+
+/* reveal animation */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;gap:32px}
+  .hero-visual{min-height:auto;order:-1}
+  .device{width:min(100%,280px)}
+  .split{grid-template-columns:1fr}
+  .hdr{border-radius:28px;padding:8px 10px;gap:10px}
+  .nav{width:100%;order:3;justify-content:space-between;gap:2px}
+  .nav button{flex:1;padding:8px 6px;font-size:.76rem;min-height:38px}
+  .brand-txt h1{font-size:1rem}
+  .brand-txt span{display:none}
+}
+@media(max-width:420px){
+  .nav button{font-size:.7rem;padding:7px 4px}
+  .avatar{width:84px;height:84px;font-size:1.7rem}
+  .founder{text-align:center;justify-content:center}
+  .founder p{margin-inline:auto}
+  .chips{justify-content:center}
+}
+/* perf: drop heavy blur on mobile */
+@media(max-width:860px){
+  .bg .orb{filter:blur(70px);opacity:.16}
+  .hdr,.card,.demo,.device{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .hdr{background:rgba(10,16,34,.92)}
+  .card{background:rgba(15,22,44,.85)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
 </head>
 <body>
 
-<!-- 3D Background -->
-<div class="bg-canvas">
+<a href="#main" class="skip">Simbuka ku bikubiyemo</a>
+
+<!-- background -->
+<div class="bg" aria-hidden="true">
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
   <div class="orb orb-3"></div>
 </div>
-<div class="bg-grid-overlay"></div>
 
-<div class="page-wrapper">
+<div class="wrap">
 
   <!-- HEADER -->
-  <header class="kivura-header">
-    <div class="logo-block">
-      <div class="logo-symbol">
-        <img src="kivura-logo.png" alt="KIVURA LABS" onerror="this.style.display='none'; this.parentNode.innerHTML='<div class=\'logo-fallback\'>K</div>'">
-      </div>
-      <div class="logo-text">
+  <header class="hdr">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">K</div>
+      <div class="brand-txt">
         <h1>KIVURA LABS</h1>
-        <div class="country">Rwanda · AI Research</div>
+        <span>Rwanda · AI Research</span>
       </div>
     </div>
-    <div class="nav-links" id="mainNav">
-      <button class="nav-btn active" data-page="company">Isosiyete</button>
-      <button class="nav-btn" data-page="tyaza">Tyaza AI</button>
-      <button class="nav-btn" data-page="ubushakashatsi">Ubushakashatsi</button>
-      <button class="nav-btn" data-page="inkunga">Inkunga</button>
-    </div>
+    <nav class="nav" aria-label="Amapaji">
+      <button data-page="tyaza" aria-current="page">TYAZA</button>
+      <button data-page="company">Isosiyete</button>
+      <button data-page="research">Ubushakashatsi</button>
+      <button data-page="partners">Inkunga</button>
+    </nav>
   </header>
 
-  <div id="pageContent">
-    <!-- COMPANY -->
-    <div id="companyPage">
-      <section class="hero-creator glass-panel">
-        <span class="parent-badge">🏢 UMUTWE UKURU · IKIGO CY’UBUSHASHASHASTSI</span>
-        <h2>KIVURA LABS</h2>
-        <div class="hero-sub">Ubwenge bw’ikoranabuhanga buvuye mu mutima w’Afurika</div>
-        <p class="hero-desc">Kivura Labs ni isosiyete ikora ubushakashatsi mu by'ubwenge bw'ikoranabuhanga (AI) ifite icyicaro i Rwanda. Twubaka AI ifasha mu by'umutekano mu mutwe, ikoresha amajwi n’indimi zacu. Nk’urugero: twateje imbere <strong>TYAZA</strong>, umuvugizi w’umutima w’ikinyarwanda.</p>
-        <div class="domain-tags">
-          <span class="domain-tag">🧠 Mental Health AI</span>
-          <span class="domain-tag">🗣️ Voice Technology</span>
-          <span class="domain-tag">📖 Kinyarwanda NLP</span>
-        </div>
-      </section>
+  <main id="main">
 
-      <div class="relationship-grid">
-        <div class="entity-card">
-          <div class="card-icon"><img src="kivura-logo.png" alt="KIVURA LABS" style="width:52px;height:52px;border-radius:16px;" onerror="this.style.display='none'; this.parentNode.innerHTML='🏛️'"></div>
-          <div class="card-name">KIVURA LABS</div>
-          <div class="card-title">Parent research company</div>
-          <div class="card-desc">Ishami rikuru ry’ubushakashatsi ku bijyanye n’ubwenge bw’ikoranabuhanga. Dufite intego yo gukora AI ifite ishingiro mu Rwanda.</div>
-          <div class="badge-relation">uwashinze · creator of Tyaza</div>
-        </div>
-        <div class="entity-card">
-          <div class="card-icon"><img src="tyaza-logo.png" alt="TYAZA" style="width:52px;height:52px;border-radius:16px;" onerror="this.style.display='none'; this.parentNode.innerHTML='🤖'"></div>
-          <div class="card-name">TYAZA</div>
-          <div class="card-title">Umuvugizi w'Umutima</div>
-          <div class="card-desc">AI virtual therapy assistant ivuga Kinyarwanda, yakozwe na Kivura Labs. Ifasha mu by’umutekano mu mutwe no mu mibereho.</div>
-          <div class="badge-relation">product · flagship AI</div>
-        </div>
-      </div>
+    <!-- ============ TYAZA (hero, default) ============ -->
+    <div id="page-tyaza">
 
-      <div class="founder-block">
-        <div class="founder-avatar">
-          <img src="kivura-logo.png" alt="Yves Hirwa Tuyishime" onerror="this.style.display='none'; this.parentNode.innerHTML='<div class=\'logo-fallback\'>YH</div>'">
-        </div>
-        <div class="founder-info">
-          <h3>Yves Hirwa Tuyishime</h3>
-          <div class="founder-title">CEO & Founder, Kivura Labs</div>
-          <div class="founder-bio">Yavukiye i Kagarama, Kicukiro, Kigali. Niwe washinze Kivura Labs akaba na CEO. Yitoje ubwenge bw’ikoranabuhanga (AI) ku giti cye, kandi yubatse Tyaza mu rurimi rwacu.</div>
-          <div>
-            <span class="meta-chip">📍 Kagarama, Kigali</span>
-            <span class="meta-chip">🧑‍💻 Autodidact AI</span>
-            <span class="meta-chip">🇷🇼 Rwanda</span>
+      <section class="hero">
+        <div>
+          <span class="eyebrow">Umuvugizi w'Umutima</span>
+          <h2>TYAZA<br><span class="grad-t">Igisubizo kindimo.</span></h2>
+          <p class="lead">Umufasha w'ubuzima bwo mu mutima uvuga <b>Kinyarwanda nyakuri</b>. Yubakiwe mu Rwanda, na Kivura Labs — ku bantu bacu, ku rurimi rwacu.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://tyaza.vercel.app/" target="_blank" rel="noopener">
+              🚀 Fungura TYAZA <span aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-ghost" href="#demo">Reba demo</a>
           </div>
         </div>
-      </div>
 
-      <div class="quote-section">
-        <div class="quote-text">"Healthy citizens, wealthy nation"</div>
-        <div class="quote-author">— Yves HIRWA TUYISHIME, CEO Kivura Labs</div>
-      </div>
-
-      <div class="values-grid">
-        <div class="value-item"><h4>❤️ Mental Health</h4><p>Gufasha abantu babana n’ibibazo by’umutekano mu mutwe</p></div>
-        <div class="value-item"><h4>🗣️ Voice AI</h4><p>Ijwi ryumva Kinyarwanda n’indimi z’Afurika</p></div>
-        <div class="value-item"><h4>🌍 Local Languages</h4><p>Gutera imbere ikinyarwanda no mu buryo bwa digitale</p></div>
-        <div class="value-item"><h4>⚡ Innovation</h4><p>Ubushakashatsi bw’ibanze mu Rwanda</p></div>
-      </div>
-    </div>
-
-    <!-- TYAZA -->
-    <div id="tyazaPage" class="hidden">
-      <section class="tyaza-product" style="margin-top:0;">
-        <div class="tyaza-icon-large">
-          <img src="tyaza-logo.png" alt="TYAZA" onerror="this.style.display='none'; this.parentNode.innerHTML='<div class=\'logo-fallback\'>T</div>'">
-        </div>
-        <div class="tyaza-details">
-          <h4>TYAZA</h4>
-          <div class="tyaza-role">Umuvugizi w'Umutima</div>
-          <div class="tyaza-description">Tyaza ni AI virtual therapy assistant yakozwe na Kivura Labs. Ifasha mu by'umutekano mu mutwe, ivuga Kinyarwanda neza, kandi ishobora kumva no kwishyura mu ndimi zindi. Nk’ikigize cya Kivura Labs, Tyaza yubakiye mu Rwanda, ifite umutima w’u Rwanda.</div>
-          <div class="creator-tag">⚡ created by Kivura Labs</div>
-          <a href="https://tyaza.vercel.app/" target="_blank" class="tyaza-link-btn">🚀 Fungura TYAZA app →</a>
-        </div>
-      </section>
-
-      <div class="chat-demo-section">
-        <div class="chat-header">
-          <span></span> 
-          <h5>TYAZA · umuvugizi w’umutima (demo)</h5>
-          <img src="tyaza-logo.png" alt="TYAZA" style="width:32px;height:32px;border-radius:10px;margin-left:auto;" onerror="this.style.display='none'">
-        </div>
-        <div id="tyazaChatMessages" class="chat-messages">
-          <div class="msg-tyaza">
-            <div class="tyaza-mini-avatar">
-              <img src="tyaza-logo.png" alt="TYAZA" onerror="this.style.display='none'; this.parentNode.innerHTML='<div class=\'logo-fallback\'>T</div>'">
+        <div class="hero-visual" aria-hidden="true">
+          <div class="device">
+            <div class="device-screen">
+              <div class="dev-head">
+                <div class="dev-avatar">T</div>
+                <div><b>TYAZA</b><small>● Yiteguye kukumva</small></div>
+              </div>
+              <div class="bubble">Muraho neza, nshuti yanjye. 😊 Mbwira uko wumva uyu munsi.</div>
+              <div class="bubble user">Numva ndi wenyine kandi mpangayitse.</div>
+              <div class="dev-dots"><i></i><i></i><i></i></div>
             </div>
-            <div class="tyaza-mini-bubble">Muraho! Ndi Tyaza, umuvugizi w'umutima wa Kivura Labs. Mbaza icyo ushaka kuvugana cyangwa icyo utekereza.</div>
           </div>
         </div>
-        <div class="chat-controls">
-          <input id="tyazaChatInput" type="text" placeholder="Andika ubutumwa...">
-          <button id="tyazaChatSend" class="chat-send">➤</button>
-        </div>
-      </div>
-    </div>
+      </section>
 
-    <!-- UBUSHAKASHATSI -->
-    <div id="ubushakashatsiPage" class="hidden">
-      <section class="hero-creator glass-panel" style="background: rgba(17,24,39,0.4);">
-        <span class="parent-badge">🔬 UBUSHAKASHATSI · RESEARCH</span>
-        <h2 style="font-size:3.2rem;">Ubushakashatsi bw’ibanze</h2>
-        <p class="hero-desc">Kivura Labs ikora ubushakashatsi mu bya NLP, amajwi n’ubuzima bwo mu mutwe. Dushishikajwe no kubaka porototipi zifasha mu rurimi rwacu.</p>
-        <div class="domain-tags">
-          <span class="domain-tag">Kinyarwanda datasets</span>
-          <span class="domain-tag">speech recognition</span>
-          <span class="domain-tag">mental health AI</span>
+      <!-- what is / isn't -->
+      <section class="section reveal">
+        <div class="section-head">
+          <h3>ICYO TYAZA IRI — <span class="grad-t">n'icyo itari</span></h3>
+          <p>Ukuri ni ingenzi. TYAZA ni umufasha w'ibanze, ntabwo ari umuganga.</p>
+        </div>
+        <div class="grid g-2">
+          <div class="card t-card">
+            <span class="ico">✅</span>
+            <h4>Iri kugufasha</h4>
+            <p>Kukumva, kuganira nawe, no kugufasha gutekereza ku byo wumva. Iha amahirwe yo kwiyitaho buri munsi, mu Kinyarwanda.</p>
+          </div>
+          <div class="card">
+            <span class="ico">⚠️</span>
+            <h4>Ntabwo isimbura umuganga</h4>
+            <p>Ntitanga diagnosis, nta miti, nta bushakashatsi bw'ubuvuzi. Niba ubabaye cyane, vugana n'umuntu wizeye cyangwa inzobere mu buzima bwo mu mutwe.</p>
+          </div>
+        </div>
+        <div class="crisis">
+          <span aria-hidden="true" style="font-size:1.3rem">🚨</span>
+          <div>
+            <b>Uri mu kaga? Hamagara ubuntu:</b>
+            <a href="tel:112">112</a> — cyangwa jya ku kigo nderabuzima gikwegereye.
+          </div>
         </div>
       </section>
-      <div class="values-grid">
-        <div class="value-item"><h4>📊 NLP</h4><p>Kinyarwanda language models</p></div>
-        <div class="value-item"><h4>🎤 ASR</h4><p>Speech-to-text mu Kinyarwanda</p></div>
-        <div class="value-item"><h4>🧠 CBT</h4><p>Clinical AI frameworks</p></div>
-        <div class="value-item"><h4>🔐 Privacy</h4><p>On-device inference</p></div>
-      </div>
-    </div>
 
-    <!-- INKUNGA -->
-    <div id="inkungaPage" class="hidden">
-      <section class="hero-creator glass-panel" style="background: rgba(17,24,39,0.4);">
-        <span class="parent-badge">🤝 INKUNGA · PARTNERS</span>
-        <h2 style="font-size:3.2rem;">Dufatanye</h2>
-        <p class="hero-desc">Twifuza gufatana inkunga n’ibigo byigenga, leta n’abikorera. Turakiriye ubufasha bwo guteza imbere AI mu Rwanda.</p>
-        <button class="chat-send" style="width:auto; padding:0.8rem 2.8rem; border-radius:60px; font-size:1rem; font-weight:600; background:linear-gradient(135deg,#2563eb,#7c3aed);" onclick="window.location.href='mailto:info@kivuralabs.com'">Twandikire</button>
+      <!-- demo -->
+      <section class="section reveal" id="demo">
+        <div class="section-head">
+          <h3>Reba <span class="grad-t">uko ikora</span></h3>
+          <p>Demo y'icyitegererezo. Ibisubizo ni iby'urugero — kugira ngo wumve uko TYAZA ivuga.</p>
+        </div>
+        <div class="demo">
+          <div class="demo-head">
+            <span class="dot" aria-hidden="true"></span>
+            <b>TYAZA · demo</b>
+            <span class="sim">Simulated</span>
+          </div>
+          <div class="demo-log" id="demoLog" aria-live="polite">
+            <div class="bubble">Muraho! Ndi TYAZA. Mbaza icyo ushaka kuvugana cyangwa uko wumva uyu munsi.</div>
+          </div>
+          <form class="demo-foot" id="demoForm">
+            <label for="demoInput" class="skip">Andika ubutumwa</label>
+            <input id="demoInput" type="text" placeholder="Andika ubutumwa..." autocomplete="off">
+            <button type="submit" id="demoSend" aria-label="Ohereza" disabled>➤</button>
+          </form>
+        </div>
+        <div class="notice">
+          <span class="ico" aria-hidden="true">💡</span>
+          <div>
+            <b>Ushaka TYAZA nyakuri?</b>
+            <p>Iyi ni demo gusa. Fungura <a href="https://tyaza.vercel.app/" target="_blank" rel="noopener" style="color:var(--t-lav);text-decoration:underline">TYAZA nyakuri</a> kugira ngo uganire n'umufasha wuzuye.</p>
+          </div>
+        </div>
       </section>
-      <div class="relationship-grid" style="margin-top:2rem;">
-        <div class="entity-card"><div class="card-icon">🏥</div><div class="card-name">Health Partners</div><div class="card-desc">Dukorana n'ibigo nderabuzima mu Rwanda.</div></div>
-        <div class="entity-card"><div class="card-icon">🎓</div><div class="card-name">Academic</div><div class="card-desc">Ubufatanye n'amashuri makuru.</div></div>
-      </div>
-    </div>
-  </div>
 
-  <footer class="kivura-footer">
-    <p>© 2026 KIVURA LABS · Kigali, Rwanda · Umutwe ukuru washinze TYAZA AI</p>
-    <p style="margin-top: 0.5rem;">Ubushakashatsi mu by'ubwenge · Mental Health · Voice AI</p>
-    <p style="margin-top: 1rem; font-size:0.8rem; opacity:0.7;">"Healthy citizens, wealthy nation" — Yves HIRWA TUYISHIME</p>
+      <!-- built by -->
+      <section class="section reveal">
+        <div class="section-head">
+          <h3>Yubakiwe na <span class="grad-k">Kivura Labs</span></h3>
+          <p>TYAZA ni umusaruro w'ubushakashatsi bw'ibanze mu Rwanda.</p>
+        </div>
+        <div class="split">
+          <div class="entity t">
+            <span class="rel">Product</span>
+            <h4>TYAZA</h4>
+            <div class="sub">Umuvugizi w'Umutima</div>
+            <p>Umufasha w'ubuzima bwo mu mutima uvuga Kinyarwanda. Yubakiwe ku bantu bacu, ifite umutima w'u Rwanda.</p>
+          </div>
+          <div class="entity k">
+            <span class="rel">Parent</span>
+            <h4>KIVURA LABS</h4>
+            <div class="sub">AI Research · Kigali</div>
+            <p>Ishami rikuru ry'ubushakashatsi ku bwenge bw'ikoranabuhanga. Twubaka AI ifite ishingiro mu Rwanda, mu ndimi zacu.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ============ COMPANY ============ -->
+    <div id="page-company" hidden>
+
+      <section class="hero" style="padding-top:clamp(28px,4vw,48px)">
+        <div>
+          <span class="eyebrow" style="color:var(--k-cyan);background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.3)">🏢 Ikigo cy'Ubushakashatsi</span>
+          <h2><span class="grad-k">KIVURA LABS</span></h2>
+          <p class="lead">Ubwenge bw'ikoranabuhanga buvuye mu mutima w'Afurika. Twubaka AI ifasha mu by'umutekano mu mutwe, ikoresha amajwi n'indimi zacu.</p>
+          <div class="cta-row">
+            <a class="btn btn-k" href="#founder">Menya uwashinze <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="card k" style="padding:32px;border-radius:36px;background:linear-gradient(160deg,rgba(59,130,246,.16),rgba(15,22,44,.6))">
+            <span class="ico" style="font-size:2.4rem">🧠</span>
+            <h4 style="font-size:1.4rem;margin-bottom:10px">Mental Health AI</h4>
+            <p style="margin-bottom:16px">Ubushakashatsi ku buryo AI ishobora gufasha abantu mu buzima bwo mu mutwe — mu ndimi zacu.</p>
+            <span class="badge k">Kinyarwanda NLP</span>
+            <span class="badge k" style="margin-left:6px">Voice</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal" id="founder">
+        <div class="section-head">
+          <h3>Uwashinze</h3>
+          <p>Umuntu inyuma ya Kivura Labs na TYAZA.</p>
+        </div>
+        <div class="founder">
+          <div class="avatar" aria-hidden="true">YH</div>
+          <div>
+            <h4>Yves Hirwa Tuyishime</h4>
+            <div class="role">CEO & Founder, Kivura Labs</div>
+            <p>Yavukiye i Kagarama, Kicukiro, Kigali. Niwe washinze Kivura Labs akaba na CEO. Yitoje ubwenge bw'ikoranabuhanga ku giti cye, kandi yubatse TYAZA mu rurimi rwacu.</p>
+            <div class="chips">
+              <span class="chip">📍 Kagarama, Kigali</span>
+              <span class="chip">🧑‍💻 Autodidact AI</span>
+              <span class="chip">🇷🇼 Rwanda</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal">
+        <div class="quote">
+          <p>"Healthy citizens, wealthy nation"</p>
+          <cite>— Yves Hirwa Tuyishime, CEO Kivura Labs</cite>
+        </div>
+      </section>
+
+      <section class="section reveal">
+        <div class="section-head">
+          <h3>Ibyo twemera</h3>
+        </div>
+        <div class="grid g-2">
+          <div class="card k"><span class="ico">❤️</span><h4>Ubuzima bwo mu mutwe</h4><p>Gufasha abantu babana n'ibibazo by'ubuzima bwo mu mutwe.</p></div>
+          <div class="card k"><span class="ico">🗣️</span><h4>Voice AI</h4><p>Ijwi ryumva Kinyarwanda n'indimi z'Afurika.</p></div>
+          <div class="card k"><span class="ico">🌍</span><h4>Indimi z'ibanze</h4><p>Guteza imbere ikinyarwanda mu buryo bwa digitale.</p></div>
+          <div class="card k"><span class="ico">⚡</span><h4>Innovation</h4><p>Ubushakashatsi bw'ibanze mu Rwanda.</p></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ============ RESEARCH ============ -->
+    <div id="page-research" hidden>
+
+      <section class="hero" style="padding-top:clamp(28px,4vw,48px)">
+        <div>
+          <span class="eyebrow" style="color:var(--k-cyan);background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.3)">🔬 Ubushakashatsi</span>
+          <h2><span class="grad-k">Ubushakashatsi bw'ibanze</span></h2>
+          <p class="lead">Kivura Labs ikora ubushakashatsi mu bya NLP, amajwi n'ubuzima bwo mu mutwe. Dushishikajwe no kubaka porototipi zifasha mu rurimi rwacu.</p>
+        </div>
+      </section>
+
+      <section class="section reveal">
+        <div class="grid g-2">
+          <div class="card k"><span class="ico">📊</span><h4>Kinyarwanda NLP</h4><p>Kubaka language models ku Kinyarwanda. Dukusanya datasets kandi dukora ubushakashatsi ku buryo AI yumva indimi zacu.</p><span class="badge wip">In progress</span></div>
+          <div class="card k"><span class="ico">🎤</span><h4>Speech-to-text</h4><p>ASR mu Kinyarwanda — guhindura amajwi mo inyandiko. Intambwe y'ibanze ku kiganiro cy'ijwi.</p><span class="badge wip">In progress</span></div>
+          <div class="card k"><span class="ico">🧠</span><h4>Clinical frameworks</h4><p>Gushyira mu bikorwa uburyo bwa CBT na bindi byigwa mu buzima bwo mu mutwe — mu buryo bwemewe n'inzobere.</p><span class="badge wip">Research</span></div>
+          <div class="card k"><span class="ico">🔐</span><h4>Privacy & inference</h4><p>Ubushakashatsi ku buryo bwo kubika amakuru mu mutekano. Intego: on-device inference mu gihe kizaza.</p><span class="badge wip">Research direction</span></div>
+        </div>
+        <div class="notice">
+          <span class="ico" aria-hidden="true">📌</span>
+          <div>
+            <b>Icyerekezo</b>
+            <p>Izi ni ahantu dukorera ubushakashatsi. Ntabwo byose birangiye — turakora kandi twakira ubufatanye.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ============ PARTNERS ============ -->
+    <div id="page-partners" hidden>
+
+      <section class="hero" style="padding-top:clamp(28px,4vw,48px)">
+        <div>
+          <span class="eyebrow" style="color:var(--k-cyan);background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.3)">🤝 Inkunga</span>
+          <h2><span class="grad-k">Dufatanye</span></h2>
+          <p class="lead">Twifuza gufatana n'ibigo byigenga, leta n'abikorera. Turakiriye ubufasha bwo guteza imbere AI mu Rwanda.</p>
+          <div class="cta-row">
+            <a class="btn btn-k" href="mailto:info@kivuralabs.com">✉️ Twandikire</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reveal">
+        <div class="section-head"><h3>Ibyo dushaka</h3></div>
+        <div class="grid g-2">
+          <div class="card k"><span class="ico">🏥</span><h4>Health partners</h4><p>Ibigo nderabuzima mu Rwanda — gukorana ku bushakashatsi no kwemeza uburyo bwa TYAZA.</p></div>
+          <div class="card k"><span class="ico">🎓</span><h4>Academic</h4><p>Amashuri makuru — ubufatanye ku bushakashatsi bwa NLP na ASR mu Kinyarwanda.</p></div>
+        </div>
+      </section>
+
+      <section class="section reveal">
+        <div class="section-head"><h3>Ibyo dutanga</h3></div>
+        <div class="grid g-2">
+          <div class="card k"><span class="ico">🗣️</span><h4>Kinyarwanda NLP</h4><p>Ubumenyi ku ndimi z'ibanze na datasets zihariye.</p></div>
+          <div class="card k"><span class="ico">📱</span><h4>Deployment mu Rwanda</h4><p>Uburyo bwo kugera ku bakoresha — telefoni, SMS, na web.</p></div>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer class="foot">
+    <p><b>© 2026 KIVURA LABS</b> · Kigali, Rwanda · Umutwe ukuru washinze TYAZA</p>
+    <p class="tag">"Healthy citizens, wealthy nation" — Yves Hirwa Tuyishime</p>
   </footer>
+
 </div>
 
 <script>
-  (function() {
-    const navBtns = document.querySelectorAll('.nav-btn');
-    const companyPage = document.getElementById('companyPage');
-    const tyazaPage = document.getElementById('tyazaPage');
-    const ubushakashatsiPage = document.getElementById('ubushakashatsiPage');
-    const inkungaPage = document.getElementById('inkungaPage');
-    const pages = [companyPage, tyazaPage, ubushakashatsiPage, inkungaPage];
+(function(){
+  'use strict';
+  const $ = (s,r=document)=>r.querySelector(s);
+  const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
 
-    function hideAllPages() { pages.forEach(p => p.classList.add('hidden')); }
-
-    navBtns.forEach(btn => {
-      btn.addEventListener('click', function(e) {
-        const page = this.dataset.page;
-        navBtns.forEach(b => b.classList.remove('active'));
-        this.classList.add('active');
-        hideAllPages();
-        if (page === 'company') companyPage.classList.remove('hidden');
-        else if (page === 'tyaza') tyazaPage.classList.remove('hidden');
-        else if (page === 'ubushakashatsi') ubushakashatsiPage.classList.remove('hidden');
-        else if (page === 'inkunga') inkungaPage.classList.remove('hidden');
-      });
+  /* ---------- NAV ---------- */
+  const pages = {
+    tyaza:   $('#page-tyaza'),
+    company: $('#page-company'),
+    research:$('#page-research'),
+    partners:$('#page-partners')
+  };
+  const navBtns = $$('.nav button');
+  function go(page){
+    if(!pages[page]) return;
+    Object.entries(pages).forEach(([k,el])=>{ el.hidden = k!==page; });
+    navBtns.forEach(b=>{
+      if(b.dataset.page===page) b.setAttribute('aria-current','page');
+      else b.removeAttribute('aria-current');
     });
+    window.scrollTo({top:0,behavior:'smooth'});
+    // re-run reveal for newly visible page
+    requestAnimationFrame(()=>observeReveals());
+  }
+  navBtns.forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 
-    // Tyaza chat
-    const chatMessages = document.getElementById('tyazaChatMessages');
-    const chatInput = document.getElementById('tyazaChatInput');
-    const chatSend = document.getElementById('tyazaChatSend');
-
-    function escapeHtml(unsafe) {
-      return unsafe.replace(/[&<>]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' })[c]);
+  /* ---------- REVEAL ---------- */
+  let io;
+  function observeReveals(){
+    if(!('IntersectionObserver' in window)){
+      $$('.reveal').forEach(el=>el.classList.add('in')); return;
     }
+    if(io) io.disconnect();
+    io = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    $$('.reveal').forEach(el=>{ if(!el.classList.contains('in')) io.observe(el); });
+  }
 
-    function addMessage(text, sender) {
-      if (sender === 'user') {
-        chatMessages.innerHTML += `<div class="msg-user">${escapeHtml(text)}</div>`;
-      } else {
-        chatMessages.innerHTML += `<div class="msg-tyaza">
-          <div class="tyaza-mini-avatar">
-            <img src="tyaza-logo.png" alt="TYAZA" onerror="this.style.display='none'; this.parentNode.innerHTML='<div class=\\'logo-fallback\\'>T</div>'">
-          </div>
-          <div class="tyaza-mini-bubble">${escapeHtml(text)}</div>
-        </div>`;
-      }
-      chatMessages.scrollTop = chatMessages.scrollHeight;
-    }
+  /* ---------- DEMO CHAT (clearly simulated) ---------- */
+  const log = $('#demoLog');
+  const form = $('#demoForm');
+  const input = $('#demoInput');
+  const send = $('#demoSend');
+  const replies = [
+    "Ndakumva. Urakoze kubimbwira. Ndi kumwe nawe.",
+    "Ibyo ni ingenzi. Wumva ute ubu?",
+    "Ndakumva. Hari ikindi wongeraho?",
+    "Umutima urahari. Ntabwo uri wenyine.",
+    "Urakoze kundekera. Reka tubiganireho buhoro buhoro."
+  ];
+  function addBubble(text, who){
+    const el = document.createElement('div');
+    el.className = 'bubble' + (who==='user' ? ' user' : '');
+    el.textContent = text;
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+  }
+  function typing(on){
+    let t = $('#demoTyping');
+    if(on){
+      if(t) return;
+      t = document.createElement('div');
+      t.id = 'demoTyping';
+      t.className = 'bubble';
+      t.style.cssText = 'display:flex;gap:4px;align-items:center;width:fit-content';
+      t.innerHTML = '<span style="width:6px;height:6px;border-radius:50%;background:#bd8dff;display:inline-block"></span><span style="width:6px;height:6px;border-radius:50%;background:#bd8dff;display:inline-block;opacity:.7"></span><span style="width:6px;height:6px;border-radius:50%;background:#bd8dff;display:inline-block;opacity:.4"></span>';
+      log.appendChild(t);
+      log.scrollTop = log.scrollHeight;
+    } else if(t){ t.remove(); }
+  }
+  form.addEventListener('submit', e=>{
+    e.preventDefault();
+    const txt = input.value.trim();
+    if(!txt) return;
+    addBubble(txt,'user');
+    input.value = '';
+    send.disabled = true;
+    typing(true);
+    setTimeout(()=>{
+      typing(false);
+      addBubble(replies[Math.floor(Math.random()*replies.length)],'ai');
+    }, 700);
+  });
+  input.addEventListener('input', ()=>{ send.disabled = !input.value.trim(); });
 
-    function sendTyazaMessage() {
-      const txt = chatInput.value.trim();
-      if (!txt) return;
-      addMessage(txt, 'user');
-      chatInput.value = '';
-      chatSend.disabled = true;
-
-      setTimeout(() => {
-        const responses = [
-          "Ndakumva. Urakoze kunsangiza ibi. Ndi umuvugizi w'umutima wa Kivura Labs, yakozwe na Yves Hirwa Tuyishime.",
-          "Ibyo ni ingenzi. Wumva ute ubu? Kivura Labs yandumye ngo mfashanye.",
-          "Ndakumva. Hari ikindi wongeraho? Twese twakira impuhwe.",
-          "Umutima urahari. Ndi kumwe nawe. Nk’uko CEO wacu avuga, 'Healthy citizens, wealthy nation'.",
-          "Urakoze kundekera. Kivura Labs ikora ubushakashatsi mu Kinyarwanda kugira ngo dufashane."
-        ];
-        addMessage(responses[Math.floor(Math.random() * responses.length)], 'tyaza');
-        chatSend.disabled = false;
-      }, 700);
-    }
-
-    chatSend.addEventListener('click', sendTyazaMessage);
-    chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendTyazaMessage(); });
-    chatInput.addEventListener('input', () => { chatSend.disabled = !chatInput.value.trim(); });
-    chatSend.disabled = true;
-  })();
+  /* ---------- BOOT ---------- */
+  observeReveals();
+  // deep-link via hash
+  const h = location.hash.replace('#','');
+  if(h==='company'||h==='research'||h==='partners') go(h);
+})();
 </script>
 </body>
 </html>
